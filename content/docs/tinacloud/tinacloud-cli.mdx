@@ -1,6 +1,6 @@
 ---
 title: TinaCloud CLI
-last_edited: '2026-11-26T03:15:51.317Z'
+last_edited: '2026-12-02T00:00:00.000Z'
 auto_generated: false
 next: ''
 previous: ''
@@ -13,24 +13,43 @@ line.
 
 ## Installation
 
-### Linux & MacOS
+### Homebrew (macOS & Linux — Recommended)
 
-On Linux and macOS, you can install the binary and man pages using the command
-below.
+Install the prebuilt binary, manual pages, and `bash`, `zsh`, and `fish`
+completions with Homebrew:
 
 ```sh
-curl -L https://github.com/tinacms/tinacloud-cli/raw/main/scripts/install.sh | bash
+brew install tinacms/tap/tinacloud
 ```
 
-By default, the installer will install the latest version of the CLI to
-`/usr/local/bin`. These defaults can be overriden by setting the appropriate
-environment variables.
+To upgrade to the latest version:
 
-| Variable      | Default                   |
-| ------------- | ------------------------- |
-| VERSION       | Latest                    |
-| INSTALL\_PATH | /usr/local/bin            |
-| MAN\_PATH     | /usr/local/share/man/man1 |
+```sh
+brew upgrade tinacloud
+```
+
+### Install script (macOS & Linux)
+
+If you don't use Homebrew, you can install the binary and man pages with the
+install script:
+
+```sh
+curl -fsSL https://github.com/tinacms/tinacloud-cli/raw/main/scripts/install.sh | bash
+```
+
+By default, the installer installs the latest version of the CLI to
+`~/.local/bin` and the man pages to `~/.local/share/man/man1`. It runs
+without `sudo` and verifies the archive's SHA256 checksum against
+`checksums.txt` before installing. You can override these defaults by setting
+the appropriate environment variables.
+
+| Variable      | Default                      |
+| ------------- | ---------------------------- |
+| VERSION       | Latest                       |
+| INSTALL\_PATH | `~/.local/bin`                |
+| MAN\_PATH     | `~/.local/share/man/man1`     |
+
+Make sure the install directory is on your `PATH`.
 
 ### GitHub Releases
 
@@ -49,6 +68,53 @@ git clone https://github.com/tinacms/tinacloud-cli
 cd tinacloud-cli
 make build
 ```
+
+### Uninstall
+
+Sign out before uninstalling to revoke your refresh token and clear the cached
+authentication tokens:
+
+```sh
+tinacloud auth logout
+```
+
+Then remove the CLI using the method you installed it with.
+
+**Homebrew**
+
+```sh
+brew uninstall tinacloud
+brew untap tinacms/tap
+```
+
+`brew untap` removes the tap after the uninstall, so Homebrew's tap-trust check
+doesn't warn about an unused untrusted tap.
+
+**Install script (default `~/.local/bin`)**
+
+```sh
+rm -f ~/.local/bin/tinacloud ~/.local/share/man/man1/tinacloud*.1
+```
+
+If you set a custom `INSTALL_PATH` or `MAN_PATH`, remove the files from those
+locations instead.
+
+**Legacy install or source build (`/usr/local/bin`)**
+
+```sh
+sudo rm -f /usr/local/bin/tinacloud /usr/local/share/man/man1/tinacloud*.1
+```
+
+**Cached authentication tokens**
+
+If you already uninstalled the CLI without running `tinacloud auth logout`,
+delete the config directory for your OS:
+
+| OS      | Path                                                                   |
+| ------- | ---------------------------------------------------------------------- |
+| macOS   | `~/Library/Application Support/tinacloud`                              |
+| Linux   | `~/.config/tinacloud` (or `$XDG_CONFIG_HOME/tinacloud` when set)       |
+| Windows | `%AppData%\tinacloud`                                                  |
 
 ## Getting started
 
@@ -97,8 +163,11 @@ tinacloud configure --org-id <organization-id> --project-id <project-id> --no-in
 
 ## Enable Autocomplete
 
-Autocomplete can be enabled by installing one of the provided autocomplete
-scripts into your shell profile, if not there already.
+If you installed `tinacloud` with Homebrew, `bash`, `zsh`, and `fish`
+completions are installed automatically and no extra setup is needed.
+
+For non-Homebrew installs, enable autocomplete by installing one of the
+provided completion scripts into your shell profile, if not there already.
 
 ```sh
 $ tinacloud completion --help
