@@ -15,14 +15,11 @@ line.
 
 ### Homebrew (macOS & Linux)
 
-Install the prebuilt binary, manual pages, and `bash`, `zsh`, and `fish`
-completions with Homebrew:
-
 ```sh
 brew install tinacms/tap/tinacloud
 ```
 
-To upgrade to the latest version:
+Upgrade with:
 
 ```sh
 brew upgrade tinacloud
@@ -30,24 +27,19 @@ brew upgrade tinacloud
 
 ### Install script (macOS & Linux)
 
-If you don't use Homebrew, you can install the binary and man pages with the
-install script:
-
 ```sh
 curl -fsSL https://github.com/tinacms/tinacloud-cli/raw/main/scripts/install.sh | bash
 ```
 
-By default, the script installs the latest version to `~/.local/bin` and the
-man pages to `~/.local/share/man/man1`. Override these with environment
-variables:
+Override defaults with environment variables:
 
-| Variable      | Default                      |
-| ------------- | ---------------------------- |
-| VERSION       | Latest                       |
-| INSTALL\_PATH | `~/.local/bin`                |
-| MAN\_PATH     | `~/.local/share/man/man1`     |
+| Variable      | Default                   |
+| ------------- | ------------------------- |
+| VERSION       | Latest                    |
+| INSTALL\_PATH | `~/.local/bin`            |
+| MAN\_PATH     | `~/.local/share/man/man1` |
 
-Make sure the install directory is on your `PATH`.
+Add `~/.local/bin` to your `PATH` if your shell does not include it.
 
 ### GitHub Releases
 
@@ -114,11 +106,9 @@ tinacloud configure --org-id <organization-id> --project-id <project-id> --no-in
 
 ## Enable Autocomplete
 
-If you installed `tinacloud` with Homebrew, `bash`, `zsh`, and `fish`
-completions are installed automatically and no extra setup is needed.
+Homebrew installs `bash`, `zsh`, and `fish` completions with `tinacloud`.
 
-For non-Homebrew installs, enable autocomplete by installing one of the
-provided completion scripts into your shell profile, if not there already.
+For other installs, add a completion script to your shell profile:
 
 ```sh
 $ tinacloud completion --help
@@ -173,8 +163,6 @@ the CLI attempts to save the IDs to the local Tina directory if it exists.
 
 ## Uninstall
 
-Remove the CLI using the method you installed it with.
-
 ### Homebrew
 
 ```sh
@@ -188,17 +176,16 @@ brew untap tinacms/tap
 rm -f ~/.local/bin/tinacloud ~/.local/share/man/man1/tinacloud*.1
 ```
 
-If you set a custom `INSTALL_PATH` or `MAN_PATH`, remove the files from those
-locations instead.
+If you set `INSTALL_PATH` or `MAN_PATH`, remove `$INSTALL_PATH/tinacloud` and
+`$MAN_PATH/tinacloud*.1`.
 
-### Clear cached authentication tokens
+### Clear cached tokens
 
 Run `tinacloud auth logout` before uninstalling to revoke your refresh token
-and clear cached tokens. If the CLI is already gone, delete the config
-directory for your OS:
+and clear cached tokens. After uninstalling, delete the config directory:
 
-| OS      | Path                                                             |
-| ------- | ---------------------------------------------------------------- |
-| macOS   | `~/Library/Application Support/tinacloud`                        |
-| Linux   | `~/.config/tinacloud` (or `$XDG_CONFIG_HOME/tinacloud` when set) |
-| Windows | `%AppData%\tinacloud`                                            |
+| OS      | Path                                                           |
+| ------- | -------------------------------------------------------------- |
+| macOS   | `~/Library/Application Support/tinacloud`                      |
+| Linux   | `~/.config/tinacloud` (or `$XDG_CONFIG_HOME/tinacloud` if set) |
+| Windows | `%AppData%\tinacloud`                                          |
