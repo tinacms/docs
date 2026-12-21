@@ -1,7 +1,7 @@
 ---
 title: Projects
 alias: tinacloud-projects
-last_edited: '2026-04-29T08:05:47.458Z'
+last_edited: '2026-12-21T05:01:19.000Z'
 next: content/docs/tinacloud/dashboard/users.mdx
 previous: content/docs/tinacloud/dashboard/projects.mdx
 ---
@@ -51,6 +51,20 @@ If TinaCloud is configured on your production site, this value might be somethin
 TinaCMS also supports Glob patterns for the Site URL. This can be useful if you want to allow editing on dynamic preview deployments.
 
 E.g. on Vercel this may look like: `https://<VERCEL-PROJECT-NAME>-*-<VERCEL-ACCOUNT-OWNER>.vercel.app`
+
+If you use `*` in the domain, the part that contains it needs at least two fixed parts after it, such as `example.com`. Without them, TinaCloud ignores the pattern, because it also matches domains you don't own.
+
+| Site URL                               | Works? | Why                                                                      |
+| -------------------------------------- | ------ | ------------------------------------------------------------------------ |
+| `https://*.example.com`                | Yes    | Matches subdomains such as `app.example.com`.                            |
+| `https://my-site-*-my-team.vercel.app` | Yes    | Matches preview deployments such as `my-site-abc123-my-team.vercel.app`. |
+| `https://*example.com`                 | No     | Also matches `evilexample.com`.                                          |
+| `https://*.com`                        | No     | Matches every `.com` domain.                                             |
+| `https://*`                            | No     | Matches every domain.                                                    |
+
+`https://*.example.com` doesn't match `https://example.com`, so add that as its own Site URL if you need it.
+
+The dashboard won't save a pattern that TinaCloud ignores. If you saved one in the past, TinaCloud skips it at login, so replace it on the Configuration tab. The Overview tab doesn't list Site URLs that contain a wildcard.
 
 ### 4. Using the project
 
