@@ -1,7 +1,7 @@
 ---
 title: Troubleshooting TinaCloud
 alias: troubleshooting
-last_edited: '2026-06-23T01:33:53.801Z'
+last_edited: '2026-12-21T05:01:19.000Z'
 next: content/docs/tinacloud/dashboard.mdx
 previous: content/docs/tinacloud/network-requirements.mdx
 ---
@@ -51,7 +51,7 @@ previous: content/docs/tinacloud/network-requirements.mdx
     {
       heading: 'How do I resolve "Invalid Site URL" errors?',
       docText:
-        "When logging into TinaCloud, the URL of the website you're attempting to login from is sent via the `?origin=` URL parameter. This error can occur when the URL specified in the `?origin=` URL parameter of the auth window does not match one defined within your TinaCloud Site URLs.\n\nTo resolve this, ensure that one of the URLs specified in your TinaCloud Site URLs settings exactly matches that shown in the `?origin=` URL parameter.\n\n!['?origin=' URL parameter](/img/docs/introduction/origin-url-highlight.png)\\\n**Figure: URL parameter**\n\n![TinaCloud Site URLs settings](/img/docs/introduction/tina-site-url-highlight.png)\\\n**Figure: TinaCloud Site URLs settings**\n"
+        "When logging into TinaCloud, the URL of the website you're attempting to login from is sent via the `?origin=` URL parameter. This error can occur when the URL specified in the `?origin=` URL parameter of the auth window does not match one defined within your TinaCloud Site URLs.\n\nTo resolve this, ensure that one of the URLs specified in your TinaCloud Site URLs settings exactly matches that shown in the `?origin=` URL parameter.\n\nIf your Site URL contains a wildcard (`*`), check that it's a pattern TinaCloud accepts. See [Glob Patterns](/docs/tinacloud/dashboard/projects#glob-patterns).\n\n!['?origin=' URL parameter](/img/docs/introduction/origin-url-highlight.png)\\\n**Figure: URL parameter**\n\n![TinaCloud Site URLs settings](/img/docs/introduction/tina-site-url-highlight.png)\\\n**Figure: TinaCloud Site URLs settings**\n"
     },
     {
       heading: "Editorial workflow stuck on updating the branch?",
