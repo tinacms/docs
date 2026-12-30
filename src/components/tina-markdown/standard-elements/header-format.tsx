@@ -25,16 +25,16 @@ export default function HeaderFormat({
     1: "text-brand-primary text-4xl !mt-16 mb-4 font-light",
     2: "text-brand-primary text-3xl !mt-12 mb-2 font-light",
     3: "text-black dark:text-white text-2xl !mt-8 mb-2 !important font-light",
-    4: "text-brand-primary text-xl !mt-8 mb-2 font-light",
-    5: "text-brand-primary text-lg !mt-2 mb-1 font-light",
+    4: "text-black dark:text-white text-xl !mt-8 mb-2 font-light",
+    5: "text-black dark:text-white text-lg !mt-2 mb-1 font-light",
     6: "text-neutral-text-secondary text-base font-normal mt-2 mb-1",
   };
   const linkStyle = {
     1: "text-brand-primary size-8",
     2: "text-brand-primary size-6",
     3: "text-black dark:text-white size-6",
-    4: "text-brand-primary size-6",
-    5: "text-brand-primary size-4",
+    4: "text-black dark:text-white size-6",
+    5: "text-black dark:text-white size-4",
     6: "text-neutral-text-secondary size-4",
   };
 
